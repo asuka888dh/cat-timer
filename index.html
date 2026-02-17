@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cat Timer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <div class="cat-container">
+            <!-- SVG Cat Structure -->
+            <svg class="cat-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Body -->
+                <path class="cat-body"
+                    d="M40 160 Q40 180 60 180 L140 180 Q160 180 160 160 L160 80 Q160 40 100 40 Q40 40 40 80 Z"
+                    fill="var(--color-cat-body)" />
+                <!-- Face Group -->
+                <g class="cat-face-group">
+                    <!-- Ears -->
+                    <path class="cat-ear-left" d="M50 50 L30 10 L80 40 Z" fill="var(--color-cat-body)" />
+                    <path class="cat-ear-right" d="M150 50 L170 10 L120 40 Z" fill="var(--color-cat-body)" />
+                    <!-- Face Features -->
+                    <circle class="cat-eye left" cx="70" cy="90" r="5" fill="var(--color-cat-features)" />
+                    <circle class="cat-eye right" cx="130" cy="90" r="5" fill="var(--color-cat-features)" />
+                    <path class="cat-nose" d="M95 105 L105 105 L100 110 Z" fill="var(--color-cat-features)" />
+                    <path class="cat-mouth" d="M100 110 Q85 120 90 125 M100 110 Q115 120 110 125"
+                        stroke="var(--color-cat-features)" stroke-width="2" fill="none" />
+                    <!-- Whiskers -->
+                    <path class="cat-whisker left" d="M50 100 L20 95 M50 110 L20 115" stroke="var(--color-cat-features)"
+                        stroke-width="1.5" />
+                    <path class="cat-whisker right" d="M150 100 L180 95 M150 110 L180 115"
+                        stroke="var(--color-cat-features)" stroke-width="1.5" />
+                </g>
+                <!-- Tail -->
+                <path class="cat-tail" d="M160 150 Q190 130 180 100" stroke="var(--color-cat-body)" stroke-width="12"
+                    fill="none" stroke-linecap="round" />
+            </svg>
+
+            <!-- Timer Display overlay on the belly -->
+            <div class="timer-display">
+                <div class="time" id="time-display">25:00</div>
+                <div class="controls">
+                    <button id="start-btn" class="btn primary">Start</button>
+                    <button id="reset-btn" class="btn secondary">Reset</button>
+                </div>
+                <div class="settings">
+                    <input type="number" id="input-minutes" placeholder="25" min="1" max="99" value="25">
+                    <span>min</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./main.js"></script>
+</body>
+
+</html>
